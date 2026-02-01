@@ -1,0 +1,96 @@
+╔═══════════════════════════════════════════════════════════╗
+║                                                           ║
+║     SAM AUDIO - FINAL SETUP CONFIGURATION                ║
+║     Using .env File Method                                ║
+║                                                           ║
+╚═══════════════════════════════════════════════════════════╝
+
+AUTHENTICATION METHOD: .env File with HuggingFace Token
+──────────────────────────────────────────────────────────
+
+✓ Primary method configured
+✓ Token stored in: sam-audio-server/.env
+✓ Server uses: start_server.sh (loads .env automatically)
+
+INSTALLATION STEPS (Updated):
+──────────────────────────────────────────────────────────
+
+1. Get HuggingFace Token First
+   → https://huggingface.co/settings/tokens
+   → Create "Read" token
+   → Copy token (starts with hf_)
+
+2. Run Installation
+   ./install_server.sh
+   → Will prompt for token
+   → Saves to .env file
+   → Installs all dependencies
+
+3. Install Extension
+   ./install_extension.sh
+
+DAILY USAGE:
+──────────────────────────────────────────────────────────
+
+ALWAYS use start_server.sh (NOT python server.py):
+
+   cd sam-audio-server
+   ./start_server.sh
+
+This script:
+✓ Loads HF_TOKEN from .env
+✓ Starts the server
+✓ Verifies authentication
+
+TOKEN LOCATION:
+──────────────────────────────────────────────────────────
+File: sam-audio-server/.env
+Format:
+   HF_TOKEN=hf_your_actual_token_here
+
+MANUAL TOKEN SETUP (if skipped during install):
+──────────────────────────────────────────────────────────
+
+   cd sam-audio-server
+   nano .env
+
+Add:
+   HF_TOKEN=hf_your_token_here
+
+Save and exit.
+
+VERIFICATION:
+──────────────────────────────────────────────────────────
+
+✓ Token in .env file
+✓ start_server.sh is executable
+✓ Server starts with: ./start_server.sh
+✓ Logs show: "HuggingFace token loaded from environment"
+
+UPDATED DOCUMENTATION FILES:
+──────────────────────────────────────────────────────────
+✓ START_HERE.md        - .env method is primary
+✓ QUICKSTART.md        - Uses start_server.sh
+✓ README.md            - Shows .env setup
+✓ install_server.sh    - Prompts for token
+✓ sam-audio-server/.env - Your token file
+
+WHAT HAPPENS ON STARTUP:
+──────────────────────────────────────────────────────────
+
+./start_server.sh will:
+1. Load HF_TOKEN from .env
+2. Export to environment
+3. Start Python server
+4. Server reads token via os.getenv('HF_TOKEN')
+5. Authenticates with HuggingFace
+6. Downloads model weights
+7. Ready to process audio!
+
+SECURITY:
+──────────────────────────────────────────────────────────
+✓ .env is in .gitignore (won't be committed)
+✓ Token is read-only (safe)
+✓ Only used for model downloads
+
+ALL SET! 🎬

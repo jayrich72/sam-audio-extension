@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAM Audio Isolation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>SAM Audio Isolation</h1>
+            <div class="server-status">
+                <span class="status-label">Server:</span>
+                <span id="serverStatus" class="status-indicator disconnected">●</span>
+                <span id="serverStatusText">Checking...</span>
+            </div>
+        </div>
+
+        <!-- Main Controls -->
+        <div class="section">
+            <label for="promptInput" class="input-label">
+                Prompt (what to isolate):
+            </label>
+            <input
+                type="text"
+                id="promptInput"
+                class="text-input"
+                placeholder="speech"
+                autocomplete="off"
+            />
+            <div class="examples-text">
+                Examples: speech, guitar, drums, background music, voice
+            </div>
+        </div>
+
+        <!-- Process Button -->
+        <div class="section">
+            <button id="processBtn" class="btn-primary">
+                <span id="processBtnText">Process Audio</span>
+            </button>
+        </div>
+
+        <!-- Status Display -->
+        <div class="section">
+            <div id="statusDisplay" class="status-display">
+                <span id="statusText">Ready</span>
+                <div id="progressBar" class="progress-bar" style="display: none;">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section (hidden until processing complete) -->
+        <div id="resultsSection" class="section results-section" style="display: none;">
+            <h3 class="results-header">Results:</h3>
+
+            <!-- Isolated Audio -->
+            <div class="result-item">
+                <div class="checkbox-container">
+                    <input type="checkbox" id="isolatedCheckbox" checked>
+                    <label for="isolatedCheckbox" class="checkbox-label">
+                        Isolated Audio
+                        <span id="isolatedLabel" class="prompt-label">(speech)</span>
+                    </label>
+                </div>
+                <div class="preview-controls">
+                    <button id="previewIsolatedBtn" class="btn-secondary btn-small">
+                        ▶ Preview
+                    </button>
+                    <button id="stopIsolatedBtn" class="btn-secondary btn-small" style="display: none;">
+                        ⏹ Stop
+                    </button>
+                </div>
+            </div>
+
+            <!-- Residual Audio -->
+            <div class="result-item">
+                <div class="checkbox-container">
+                    <input type="checkbox" id="residualCheckbox" checked>
+                    <label for="residualCheckbox" class="checkbox-label">
+                        Residual Audio <span class="prompt-label">(everything else)</span>
+                    </label>
+                </div>
+                <div class="preview-controls">
+                    <button id="previewResidualBtn" class="btn-secondary btn-small">
+                        ▶ Preview
+                    </button>
+                    <button id="stopResidualBtn" class="btn-secondary btn-small" style="display: none;">
+                        ⏹ Stop
+                    </button>
+                </div>
+            </div>
+
+            <!-- Import Button -->
+            <button id="importBtn" class="btn-primary">
+                Import to Timeline
+            </button>
+        </div>
+
+        <!-- Error Display -->
+        <div id="errorDisplay" class="error-display" style="display: none;">
+            <span id="errorText"></span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="CSInterface.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Environment variables (contains sensitive tokens)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Temp files
+*.tmp
+*.log
+
+# Model cache
+.cache/
+models/
+
+# OS files
+.DS_Store
+Thumbs.db
